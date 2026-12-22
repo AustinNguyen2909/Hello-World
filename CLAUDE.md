@@ -14,7 +14,7 @@ docker compose up -d --build   # production on the VPS (web + cloudflared tunnel
 There is no test suite. `npm run build` is the verification step.
 
 ## Next.js version
-This is Next.js 16.4 (React 19.3, Tailwind 4). APIs differ from older versions. Read the bundled docs in `node_modules/next/dist/docs/` before using an unfamiliar API (see `AGENTS.md`, which `next dev` regenerates).
+This is Next.js 16.5 (React 19.3, Tailwind 4). APIs differ from older versions. Read the bundled docs in `node_modules/next/dist/docs/` before using an unfamiliar API (see `AGENTS.md`, which `next dev` regenerates).
 - `cacheComponents` is **deliberately off**: it removes `dynamicParams`, which the app routes rely on. Don't re-enable it.
 - Use the global `PageProps<"/route">` / `LayoutProps<"/">` types, and remember that `params` is a Promise.
 
