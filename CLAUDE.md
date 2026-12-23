@@ -9,7 +9,7 @@ Personal portfolio and app hub for an indie mobile developer. It has a portfolio
 npm run dev      # http://localhost:3000
 npm run build    # the main check: type-checks and pre-renders every route
 npm run lint
-npx wrangler pages dev out   # serve the built site the way Cloudflare Pages does
+npx wrangler dev   # serve the built site the way Cloudflare does
 ```
 There is no test suite. `npm run build` is the verification step.
 
@@ -28,7 +28,7 @@ Everything is static and data-driven. There is no DB, API or CMS.
 - Adding an app should never need code changes: one entry in `content/apps.ts`, a copied MDX folder, and images in `public/apps/<slug>/`.
 
 ## Deployment
-`output: "export"` → static files in `out/`, built and hosted by Cloudflare Pages on every push to `main` (`.nvmrc` pins Node). There is no server at runtime: no route handlers that read the request, server actions, redirects/headers in `next.config.ts`, or image optimization. Metadata routes need `export const dynamic = "force-static"`.
+`output: "export"` → static files in `out/`, built on every push to `main` and uploaded to Cloudflare Workers as static assets by `npx wrangler deploy` (config: `wrangler.jsonc`; `.nvmrc` pins Node). `name` in `wrangler.jsonc` must match the Worker in the dashboard. There is no server at runtime: no route handlers that read the request, server actions, redirects/headers in `next.config.ts`, or image optimization. Metadata routes need `export const dynamic = "force-static"`.
 
 ## Constraints
 - Never rename an existing app `slug`: its URLs are registered with the app stores.

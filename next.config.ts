@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  output: "export", // static files in out/, served by Cloudflare Pages
+  output: "export", // static files in out/, uploaded by wrangler.jsonc
   images: { unoptimized: true }, // the image optimizer needs a server
   pageExtensions: ["ts", "tsx", "mdx"],
   experimental: {

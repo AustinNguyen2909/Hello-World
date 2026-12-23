@@ -17,7 +17,7 @@
 /.next/
 /out/
 
-# local Cloudflare Pages preview
+# local Cloudflare preview
 /.wrangler/
 
 # production

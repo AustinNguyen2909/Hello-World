@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "hello-world",
+  "compatibility_date": "2026-12-17",
+  // Static files only, no Worker code. Without this file, `wrangler deploy` assumes a Next.js server and fails.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

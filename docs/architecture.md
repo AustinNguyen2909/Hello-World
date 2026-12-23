@@ -12,7 +12,7 @@ This site has two jobs:
 | Styling | Tailwind CSS 4 | Utilities in the markup; animations are plain CSS in `app/globals.css`; colors are `light-dark()` tokens from `DESIGN.md`; the theme follows the OS unless the visitor picks one |
 | Long text | `@next/mdx` | Legal and support pages are written in Markdown, not code |
 | Output | `output: "export"` → static files in `out/` | No server to run or patch |
-| Hosting | Cloudflare Pages | Builds on every push to `main`; HTTPS and CDN included |
+| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`) | Builds on every push to `main`; HTTPS and CDN included |
 
 There is no database, CMS or API. All content lives in the repo and is rendered to static HTML at build time.
 
@@ -32,7 +32,8 @@ components/PhoneMockup.tsx   Decorative animated phone in the home hero
 content/                     ALL editable content (see content-guide.md)
 mdx-components.tsx           Styles for headings, paragraphs and links in .mdx pages
 public/apps/<slug>/          App icons and screenshots
-.nvmrc                       Node version for the Cloudflare Pages build
+wrangler.jsonc               Cloudflare deploy config (uploads out/)
+.nvmrc                       Node version for the Cloudflare build
 ```
 
 ## Routes
@@ -44,7 +45,7 @@ public/apps/<slug>/          App icons and screenshots
 | `/apps/<slug>/privacy` `/terms` `/support` | `app/apps/[slug]/[doc]/page.tsx` | Renders `content/apps/<slug>/<doc>.mdx` |
 | `/sitemap.xml`, `/robots.txt` | `app/sitemap.ts`, `app/robots.ts` | Use `profile.siteUrl` |
 
-Every route is pre-rendered at build time with `generateStaticParams`. `dynamicParams = false` makes unknown slugs or docs return 404 in development; on Cloudflare Pages, any URL without a file gets `404.html`.
+Every route is pre-rendered at build time with `generateStaticParams`. `dynamicParams = false` makes unknown slugs or docs return 404 in development; on Cloudflare, any URL without a file gets `404.html`.
 
 ## Design decisions
 - **Adding an app needs no code.** The app list (`content/apps.ts`) drives the routes, the sitemap and the cards on the home page.
