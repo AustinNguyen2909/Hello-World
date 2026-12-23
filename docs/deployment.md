@@ -17,14 +17,19 @@ The site is a static export: plain files, with no server to run and no secrets t
    | Deploy command | `npx wrangler deploy` |
    | Environment variables | none (`.nvmrc` sets the Node version) |
 
-4. Deploy, then check `/apps` and one `/apps/<slug>/privacy` page on the `workers.dev` URL.
+4. Deploy, then check `/apps` and one `/apps/<slug>/privacy` page. For a new Worker without a domain yet, set `workers_dev` to `true` in `wrangler.jsonc` first and use its `workers.dev` URL.
 
 ## Add the domain
 1. Add the domain to the **same Cloudflare account** and change the nameservers at your registrar to the ones Cloudflare gives you.
 2. In the Worker, open **Settings → Domains & Routes → Add → Custom domain** and enter it. Cloudflare creates the DNS record and certificate.
-3. Repeat for `www.<domain>` if you want it.
+3. Redirect `www` to the main domain. Don't add it as a second custom domain: that would serve a duplicate site.
+   - **DNS → Records:** add an `A` record named `www` pointing to `192.0.2.1` (a placeholder), set to **Proxied**.
+   - **Rules → Redirect Rule:** when Hostname equals `www.<domain>`, do a Dynamic `301` redirect to `concat("https://<domain>", http.request.uri.path)`, with **Preserve query string** on.
+   - **SSL/TLS → Edge Certificates:** turn on **Always Use HTTPS**.
 4. Set `siteUrl` in `content/profile.ts` to `https://<domain>` and push.
-5. Once the domain works, add `"workers_dev": false` to `wrangler.jsonc` so search engines see only one copy of the site, then submit `https://<domain>/sitemap.xml` in Google Search Console.
+5. Once the domain works, submit `https://<domain>/sitemap.xml` in Google Search Console.
+
+`"workers_dev": false` in `wrangler.jsonc` keeps the `workers.dev` address off, so search engines see only one copy of the site. Turning it off only in the dashboard is undone by the next deploy.
 
 Give the app stores URLs on your own domain, not on `workers.dev`, so they never have to change.
 
