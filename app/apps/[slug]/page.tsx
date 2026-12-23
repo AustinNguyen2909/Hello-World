@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): Promise<Metadata> {
   const app = getApp((await params).slug);
-  return app ? { title: app.name, description: app.tagline } : {};
+  return app ? { title: app.title, description: app.description } : {};
 }
 
 export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
@@ -51,10 +51,24 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {app.screenshots && (
         <div className="mx-auto flex w-fit max-w-full gap-8 overflow-x-auto p-8">
-          {app.screenshots.map((src) => (
-            <Image key={src} src={src} alt={`${app.name} screenshot`} width={240} height={520} className="rounded-lg shadow-product" />
+          {app.screenshots.map(({ src, alt }) => (
+            <Image key={src} src={src} alt={alt} width={240} height={520} className="rounded-lg shadow-product" />
           ))}
         </div>
+      )}
+
+      {app.features && (
+        <section>
+          <h2 className="text-display">What {app.name} does</h2>
+          <ul className="mt-8 grid gap-5 text-left sm:grid-cols-2">
+            {app.features.map((f) => (
+              <li key={f.title} className="rounded-lg border border-hairline p-6">
+                <h3 className="font-semibold">{f.title}</h3>
+                <p className="mt-1 text-caption text-muted">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <nav className="flex flex-wrap justify-center gap-x-6 border-t border-hairline pt-4 text-caption text-link">

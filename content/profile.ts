@@ -2,7 +2,7 @@
 export const profile = {
   name: "Loc Nguyen",
   brand: "TTL Apps",
-  role: "Indie Mobile Developer",
+  role: "Indie iOS & Android App Developer",
   siteUrl: "https://ttl-apps.com", // your domain, no trailing slash
   email: "locnguyen3039@gmail.com",
   intro:

@@ -5,9 +5,19 @@ import { Reveal } from "@/components/Reveal";
 import { apps } from "@/content/apps";
 import { profile } from "@/content/profile";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${profile.siteUrl}/#website`, name: profile.brand, url: profile.siteUrl, publisher: { "@id": `${profile.siteUrl}/#organization` } },
+    { "@type": "Organization", "@id": `${profile.siteUrl}/#organization`, name: profile.brand, url: profile.siteUrl, logo: `${profile.siteUrl}/logo.png`, founder: { "@id": `${profile.siteUrl}/#person` } },
+    { "@type": "Person", "@id": `${profile.siteUrl}/#person`, name: profile.name, jobTitle: profile.role, url: profile.siteUrl, knowsAbout: profile.skills, sameAs: profile.socials.map((s) => s.url) },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="overflow-hidden py-12 text-center sm:py-20">
         <div className="mx-auto max-w-[980px] items-center gap-12 px-6 md:flex md:text-left">
           <div className="stagger flex-1">

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { AppCard } from "@/components/AppCard";
 import { apps } from "@/content/apps";
+import { profile } from "@/content/profile";
 
-export const metadata: Metadata = { title: "Apps" };
+export const metadata: Metadata = {
+  title: "iOS & Android Apps",
+  description: `Mobile apps designed and built by ${profile.name}: ${apps.map((a) => a.name).join(", ")}. See what each one does and get support.`,
+};
 
 export default function AppsPage() {
   return (

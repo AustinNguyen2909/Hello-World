@@ -20,11 +20,13 @@ Your own apps. Each entry creates a landing page and three legal pages.
 {
   slug: "habit-tracker",       // URL part: lowercase, dashes, never change after release
   name: "Habit Tracker",
+  title: "Habit Tracker: Simple Daily Habits", // search-result title, about 50 characters
   tagline: "One line pitch.",
-  description: "A short paragraph.",
+  description: "A short paragraph.",  // also the search-result text: put the main point in the first 150 characters
   status: "live",              // or "coming-soon"
-  icon: "/apps/habit-tracker/icon.png",                 // optional
-  screenshots: ["/apps/habit-tracker/1.png"],            // optional
+  icon: "/apps/habit-tracker/icon.webp",                // optional
+  screenshots: [{ src: "/apps/habit-tracker/1.webp", alt: "What the screen shows" }], // optional
+  features: [{ title: "Reminders", text: "One sentence." }], // optional
   appStore: "https://apps.apple.com/app/id…",            // optional
   playStore: "https://play.google.com/store/apps/details?id=…", // optional
 }
@@ -37,6 +39,8 @@ Your own apps. Each entry creates a landing page and three legal pages.
 These are Markdown files and can include JSX. Write `privacy.mdx`, `terms.mdx` and `support.mdx` for every app. See [adding-an-app.md](adding-an-app.md).
 
 ## Images
-Put them in `public/apps/<slug>/` and refer to them as `/apps/<slug>/file.png`.
-- Icon: square PNG, 512×512 or larger.
-- Screenshots: portrait phone images; they're shown at 240×520. Export them about 720px wide: images are served as they are, not resized.
+Put them in `public/apps/<slug>/` and refer to them as `/apps/<slug>/file.webp`.
+- Icon: square WebP, 256×256 (shown at up to 88×88).
+- Screenshots: portrait WebP phone images; they're shown at 240×520. Export them about 720px wide: images are served as they are, not resized.
+
+The site's own logo is `app/icon.svg`. `app/favicon.ico`, `app/apple-icon.png`, `app/opengraph-image.png` (link previews) and `public/logo.png` (search engines, social avatars) are exports of it: replace them all if the logo changes.

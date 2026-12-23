@@ -24,6 +24,7 @@ The site is a static export: plain files, with no server to run and no secrets t
 2. In the Worker, open **Settings → Domains & Routes → Add → Custom domain** and enter it. Cloudflare creates the DNS record and certificate.
 3. Repeat for `www.<domain>` if you want it.
 4. Set `siteUrl` in `content/profile.ts` to `https://<domain>` and push.
+5. Once the domain works, add `"workers_dev": false` to `wrangler.jsonc` so search engines see only one copy of the site, then submit `https://<domain>/sitemap.xml` in Google Search Console.
 
 Give the app stores URLs on your own domain, not on `workers.dev`, so they never have to change.
 

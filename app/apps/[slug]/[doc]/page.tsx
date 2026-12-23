@@ -3,6 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { apps, docs, getApp, type Doc } from "@/content/apps";
 
+const descriptions: Record<Doc, (name: string) => string> = {
+  privacy: (name) => `How ${name} handles your information: what it collects, where it is stored and how to delete it.`,
+  terms: (name) => `The terms that apply when you download and use ${name} on iOS or Android.`,
+  support: (name) => `Get help with ${name}: answers to common questions and how to contact the developer.`,
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -12,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/apps/[slug]/[doc]">): Promise<Metadata> {
   const { slug, doc } = await params;
   const app = getApp(slug);
-  return app && doc in docs ? { title: `${docs[doc as Doc]} — ${app.name}` } : {};
+  return app && doc in docs ? { title: `${docs[doc as Doc]} — ${app.name}`, description: descriptions[doc as Doc](app.name) } : {};
 }
 
 export default async function DocPage({ params }: PageProps<"/apps/[slug]/[doc]">) {
