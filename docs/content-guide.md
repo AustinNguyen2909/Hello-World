@@ -5,27 +5,13 @@ All content is in `content/`. After editing, run `npm run dev` to preview or `np
 ## `content/profile.ts`
 | Field | Used for |
 |-------|----------|
-| `name`, `role` | Header, home intro, page titles |
+| `name`, `role` | Home intro, home page title (`role`) |
+| `brand` | Header, footer and browser-tab titles |
 | `siteUrl` | Canonical URLs, sitemap, robots. **Set this to your domain** with no trailing slash |
 | `email` | Contact links |
 | `intro` | Home intro and default meta description |
 | `skills` | Tags on the home page |
 | `socials` | Links in the Contact section |
-
-## `content/projects.ts`
-Past, client and employer work, shown on the home page in the order listed (put the newest first).
-
-```ts
-{
-  title: "Banking App for X",
-  role: "Lead Mobile Developer",
-  year: "2023",
-  stack: ["Flutter", "Firebase"],
-  description: "What it is, what you did, the result (users, rating, speed-up…).",
-  url: "https://…",          // optional: store link or case study
-}
-```
-For NDA work, leave out `url` and keep client names generic.
 
 ## `content/apps.ts`
 Your own apps. Each entry creates a landing page and three legal pages.

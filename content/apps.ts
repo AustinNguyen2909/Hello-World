@@ -13,11 +13,24 @@ export type App = {
 
 export const apps: App[] = [
   {
-    slug: "sample-app",
-    name: "Sample App",
-    tagline: "A one-line pitch for your app.",
-    description: "Placeholder — what the app does, who it is for, and why it is useful.",
+    slug: "colly",
+    name: "Colly",
+    tagline: "A private baby journal.",
+    description:
+      "A calm diary for your baby’s first years. Save notes, photos, voice notes and milestones, follow your country’s vaccine schedule, log growth and first foods, and turn it all into a PDF memory book. No account, no ads: your diary stays on your phone.",
     status: "coming-soon",
+    icon: "/apps/colly/icon.png",
+    screenshots: ["/apps/colly/1.png", "/apps/colly/2.png", "/apps/colly/3.png"],
+  },
+  {
+    slug: "sooner",
+    name: "Sooner",
+    tagline: "Countdowns for the days you’re looking forward to.",
+    description:
+      "Count down to trips, birthdays and deadlines, or count up from the days that mattered. Repeat events daily, weekly, monthly or yearly, count working days only, and get reminders before the day arrives. Your events are saved on your device first, so it works offline.",
+    status: "coming-soon",
+    icon: "/apps/sooner/icon.png",
+    screenshots: ["/apps/sooner/1.png", "/apps/sooner/2.png", "/apps/sooner/3.png"],
   },
 ];
 

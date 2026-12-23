@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import { ScrollSentinel } from "@/components/ScrollSentinel";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Fallback for non-Apple devices; not preloaded, so Apple devices never download it.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  preload: false,
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Runs before first paint so a saved theme never flashes.
+const restoreTheme = `try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: `${profile.name} — ${profile.role}`, template: `%s | ${profile.name}` },
+  title: { default: `${profile.brand} — ${profile.role}`, template: `%s | ${profile.brand}` },
   description: profile.intro,
 };
 
@@ -24,20 +26,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${inter.variable} h-full antialiased`}
     >
-      <body className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 sm:px-6">
-        <header className="flex items-center justify-between py-6">
-          <Link href="/" className="font-semibold">{profile.name}</Link>
-          <nav className="flex gap-5 text-sm text-foreground/70">
-            <Link href="/#projects">Projects</Link>
-            <Link href="/apps">Apps</Link>
-            <a href={`mailto:${profile.email}`}>Contact</a>
-          </nav>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-canvas font-sans text-body text-ink">
+        <ScrollSentinel />
+        <header className="site-header pointer-events-none sticky top-0 z-10 text-fine text-white">
+          <div className="mx-auto flex h-11 max-w-[980px] items-center justify-between gap-3 px-4 sm:px-6">
+            <Link href="/" className="nav-pill flex h-full items-center whitespace-nowrap text-body font-semibold">{profile.brand}</Link>
+            <nav className="flex h-full items-center gap-(--nav-gap)">
+              <div className="nav-pill nav-links flex h-full items-center gap-4 sm:gap-5">
+                <Link href="/apps" className="flex h-full items-center"><span className="link-underline">Apps</span></Link>
+                <Link href="/#contact" className="flex h-full items-center"><span className="link-underline">Contact</span></Link>
+              </div>
+              <div className="nav-theme"><ThemeSwitch /></div>
+            </nav>
+          </div>
         </header>
-        <main className="flex-1 pb-16">{children}</main>
-        <footer className="border-t border-foreground/10 py-6 text-sm text-foreground/60">
-          © {new Date().getFullYear()} {profile.name}
+        <main className="flex-1">{children}</main>
+        <footer className="bg-parchment py-6 text-fine text-muted">
+          <p className="mx-auto max-w-[980px] px-4 sm:px-6">© {new Date().getFullYear()} {profile.brand}</p>
         </footer>
       </body>
     </html>

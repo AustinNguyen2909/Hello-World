@@ -1,26 +1,266 @@
 @import "tailwindcss";
 
+/* Tokens from DESIGN.md. light-dark() follows color-scheme, which data-theme on <html> overrides. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --canvas: light-dark(#ffffff, #1d1d1f);
+  --parchment: light-dark(#f5f5f7, #161617);
+  --tile: light-dark(#272729, #000000);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#333333, #cccccc);
+  --hairline: light-dark(#e0e0e0, #424245);
+  --link: light-dark(#0066cc, #2997ff);
+  --hero-size: 36px;
+  --display-size: 28px;
+  --nav-gap: 1rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="light"] {
+  color-scheme: light;
 }
-
-@media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (min-width: 420px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --hero-size: 44px;
+    --display-size: 34px;
+  }
+}
+@media (min-width: 641px) {
+  :root {
+    --hero-size: 52px;
+    --nav-gap: 1.25rem;
+    --display-size: 40px;
+  }
+}
+@media (min-width: 1069px) {
+  :root {
+    --hero-size: 64px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-parchment: var(--parchment);
+  --color-tile: var(--tile);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-link: var(--link);
+  --color-link-on-dark: #2997ff;
+  --color-primary: #0066cc;
+  --color-focus: #0071e3;
+
+  /* Real SF Pro on Apple devices, Inter elsewhere */
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+
+  --text-hero: var(--hero-size);
+  --text-hero--line-height: 1.07;
+  --text-hero--letter-spacing: -0.28px;
+  --text-hero--font-weight: 600;
+  --text-display: var(--display-size);
+  --text-display--line-height: 1.1;
+  --text-display--font-weight: 600;
+  --text-lead: 28px;
+  --text-lead--line-height: 1.14;
+  --text-lead--letter-spacing: 0.196px;
+  --text-tagline: 21px;
+  --text-tagline--line-height: 1.19;
+  --text-tagline--letter-spacing: 0.231px;
+  --text-body: 17px;
+  --text-body--line-height: 1.47;
+  --text-body--letter-spacing: -0.374px;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.43;
+  --text-caption--letter-spacing: -0.224px;
+  --text-fine: 12px;
+  --text-fine--line-height: 1;
+  --text-fine--letter-spacing: -0.12px;
+
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --shadow-product: 3px 5px 30px rgba(0, 0, 0, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 44px;
+}
+
+:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+@utility btn {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid #0066cc;
+  border-radius: 9999px;
+  padding: 10px 21px;
+  background: #0066cc;
+  color: #ffffff;
+  transition: scale 0.2s var(--ease);
+  &:active {
+    scale: 0.95;
+  }
+}
+@utility btn-ghost {
+  border-color: var(--link);
+  background: transparent;
+  color: var(--link);
+}
+
+/* Past the top 50px (data-scrolled, set by ScrollSentinel) the black bar fades out and the pills fade in. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000000;
+}
+.nav-pill,
+.nav-theme {
+  pointer-events: auto; /* the header itself lets taps through to the page */
+}
+.nav-pill {
+  position: relative;
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+}
+.nav-pill::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  z-index: -1;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.75);
+  backdrop-filter: saturate(180%) blur(20px);
+  opacity: 0;
+}
+[data-scrolled] .site-header::before {
+  opacity: 0;
+}
+[data-scrolled] .nav-pill::before {
+  opacity: 1;
+}
+/* Into the space the theme switch leaves: its 100px width plus the nav gap. */
+[data-scrolled] .nav-links {
+  translate: calc(100px + var(--nav-gap));
+}
+[data-scrolled] .nav-theme {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.theme-thumb {
+  translate: 100%;
+}
+[data-theme="light"] .theme-thumb {
+  translate: 0;
+}
+[data-theme="dark"] .theme-thumb {
+  translate: 200%;
+}
+
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.marquee {
+  overflow: hidden;
+}
+.marquee ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 3rem;
+}
+.marquee ul[aria-hidden="true"] {
+  display: none;
+}
+
+/* All motion is opt-in: without it the content above is simply static and visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .stagger > * {
+    animation: rise 0.7s var(--ease) both;
+  }
+  .stagger > :nth-child(2) { animation-delay: 90ms; }
+  .stagger > :nth-child(3) { animation-delay: 180ms; }
+  .stagger > :nth-child(4) { animation-delay: 270ms; }
+  .stagger > :nth-child(5) { animation-delay: 360ms; }
+  .stagger > :nth-child(n + 6) { animation-delay: 450ms; }
+
+  .theme-thumb {
+    transition: translate 0.3s var(--ease);
+  }
+  .site-header::before,
+  .nav-pill::before,
+  .nav-links,
+  .nav-theme {
+    transition: 0.3s var(--ease);
+    transition-property: opacity, translate, visibility;
+  }
+  .phone {
+    animation: float 6s ease-in-out infinite;
+  }
+  .chart-line {
+    stroke-dasharray: 1;
+    animation: draw 1.8s 0.6s ease-out both;
+  }
+
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee ul,
+  .marquee ul[aria-hidden="true"] {
+    display: flex;
+    flex: 1 0 auto;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    padding-inline: 1.5rem;
+  }
+
+  /* Without JavaScript nothing would release these, so they only wait when it is on. */
+  @media (scripting: enabled) {
+    .reveal:not([data-shown]) > * {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-0.75rem) rotate(1deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
