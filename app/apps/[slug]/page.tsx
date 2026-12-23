@@ -26,40 +26,40 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   ].filter((s) => s.url);
 
   return (
-    <div className="space-y-10 pt-8">
-      <section className="flex items-center gap-5">
+    <div className="stagger mx-auto max-w-[980px] space-y-10 px-4 py-12 text-center sm:px-6 sm:py-20">
+      <section className="flex flex-col items-center gap-5">
         <AppIcon app={app} size={88} />
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{app.name}</h1>
-          <p className="text-foreground/70">{app.tagline}</p>
+          <h1 className="text-display">{app.name}</h1>
+          <p className="mt-2 text-tagline font-normal text-muted sm:text-lead">{app.tagline}</p>
         </div>
       </section>
 
-      <p className="leading-7 text-foreground/80">{app.description}</p>
+      <p className="mx-auto max-w-[60ch] text-pretty">{app.description}</p>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         {stores.length > 0 ? (
           stores.map((s) => (
-            <a key={s.label} href={s.url} className="rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background">
+            <a key={s.label} href={s.url} className="btn">
               Get it on {s.label}
             </a>
           ))
         ) : (
-          <span className="rounded-lg bg-foreground/10 px-4 py-2 text-sm">Coming soon</span>
+          <span className="text-tagline font-semibold">Coming soon</span>
         )}
       </div>
 
       {app.screenshots && (
-        <div className="flex gap-3 overflow-x-auto pb-2">
+        <div className="mx-auto flex w-fit max-w-full gap-8 overflow-x-auto p-8">
           {app.screenshots.map((src) => (
-            <Image key={src} src={src} alt={`${app.name} screenshot`} width={240} height={520} className="rounded-xl" />
+            <Image key={src} src={src} alt={`${app.name} screenshot`} width={240} height={520} className="rounded-lg shadow-product" />
           ))}
         </div>
       )}
 
-      <nav className="flex gap-5 border-t border-foreground/10 pt-6 text-sm text-foreground/70">
+      <nav className="flex flex-wrap justify-center gap-x-6 border-t border-hairline pt-4 text-caption text-link">
         {Object.entries(docs).map(([doc, label]) => (
-          <Link key={doc} href={`/apps/${app.slug}/${doc}`}>{label}</Link>
+          <Link key={doc} href={`/apps/${app.slug}/${doc}`} className="flex min-h-11 items-center"><span className="link-underline">{label}</span></Link>
         ))}
       </nav>
     </div>

@@ -23,8 +23,8 @@ export default async function DocPage({ params }: PageProps<"/apps/[slug]/[doc]"
   // Missing .mdx fails the build, so a store-linked URL can never 404.
   const { default: Content } = await import(`@/content/apps/${slug}/${doc}.mdx`);
   return (
-    <article className="pt-8">
-      <Link href={`/apps/${slug}`} className="text-sm text-foreground/60">← {app.name}</Link>
+    <article className="stagger mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+      <Link href={`/apps/${slug}`} className="link-underline text-caption text-link">← {app.name}</Link>
       <div className="mt-4"><Content /></div>
     </article>
   );
