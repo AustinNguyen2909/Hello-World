@@ -6,7 +6,7 @@ The personal site of an indie mobile developer (7+ years building iOS and Androi
 - **App hub:** a landing page for every app I build, plus the **privacy policy, terms and support** pages that App Store and Google Play require, at stable URLs:
   `https://<domain>/apps/<slug>` · `/privacy` · `/terms` · `/support`
 
-Built with Next.js 16, Tailwind CSS 4 and MDX. It's fully static, self-hosted on a VPS with Docker, and exposed through a Cloudflare Tunnel.
+Built with Next.js 16, Tailwind CSS 4 and MDX. It's a static export hosted on Cloudflare Pages.
 
 ## Quick start
 ```bash
@@ -21,7 +21,7 @@ npm run build    # also checks that every app has all its legal pages
 | [Architecture](docs/architecture.md) | Stack, folder layout, routes, design decisions |
 | [Content guide](docs/content-guide.md) | Editing profile, apps and images |
 | [Adding an app](docs/adding-an-app.md) | Step-by-step, plus which URL goes in which store field |
-| [Deployment](docs/deployment.md) | VPS + Cloudflare Tunnel setup, updates, rollback, troubleshooting |
+| [Deployment](docs/deployment.md) | Cloudflare Pages setup, custom domain, rollback, troubleshooting |
 
 ## Common edits
 | I want to… | Edit |

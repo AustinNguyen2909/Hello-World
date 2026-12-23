@@ -39,4 +39,4 @@ These are Markdown files and can include JSX. Write `privacy.mdx`, `terms.mdx` a
 ## Images
 Put them in `public/apps/<slug>/` and refer to them as `/apps/<slug>/file.png`.
 - Icon: square PNG, 512×512 or larger.
-- Screenshots: portrait phone images; they're shown at 240×520.
+- Screenshots: portrait phone images; they're shown at 240×520. Export them about 720px wide: images are served as they are, not resized.

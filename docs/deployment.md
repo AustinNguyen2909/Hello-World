@@ -1,54 +1,49 @@
-# Deployment: VPS + Cloudflare Tunnel
+# Deployment: Cloudflare Pages
 
 ```
-Visitor ──HTTPS──▶ Cloudflare ──tunnel (outbound from VPS)──▶ cloudflared ──▶ web:3000 (Next.js)
+git push to main ──▶ Cloudflare Pages runs `npx next build` ──▶ out/ served from Cloudflare's network
 ```
-The VPS only makes outbound connections. It needs no open inbound ports, no nginx and no TLS certificates.
+The site is a static export: plain files, with no server to run and no secrets to set.
 
 ## One-time setup
-1. **Domain:** buy one and add it to Cloudflare (change the nameservers at your registrar).
-2. **Tunnel:** in Cloudflare Zero Trust, go to Networks → Tunnels → Create tunnel (type *Cloudflared*). Copy the **token**.
-3. **Public hostname:** in the tunnel, add `<domain>` (and optionally `www.<domain>`) with Service set to `HTTP` and URL set to `web:3000`.
-4. **VPS:** any Linux VPS with Docker and the Compose plugin. 1 vCPU and 1 GB RAM is enough.
-   ```bash
-   git clone git@github.com:AustinNguyen2909/Hello-World.git
-   cd Hello-World
-   cp .env.example .env        # paste TUNNEL_TOKEN=…
-   docker compose up -d --build
-   ```
-5. Set `siteUrl` in `content/profile.ts` to `https://<domain>`, then commit and deploy.
+1. Push this repo to GitHub.
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo. (Menu names may differ slightly.)
+3. Use these build settings:
+
+   | Setting | Value |
+   |---------|-------|
+   | Framework preset | Next.js (Static HTML Export) |
+   | Production branch | `main` |
+   | Build command | `npx next build` |
+   | Build output directory | `out` |
+   | Environment variables | none (`.nvmrc` sets the Node version) |
+
+4. Deploy, then check `/apps` and one `/apps/<slug>/privacy` page on `https://<project>.pages.dev`.
+
+## Add the domain
+1. Add the domain to the **same Cloudflare account** and change the nameservers at your registrar to the ones Cloudflare gives you.
+2. In the Pages project, open **Custom domains → Set up a domain** and enter it. Cloudflare creates the DNS record. Don't add the CNAME by hand first: that causes error 522.
+3. Repeat for `www.<domain>` if you want it.
+4. Set `siteUrl` in `content/profile.ts` to `https://<domain>` and push.
+
+Give the app stores URLs on your own domain, not on `pages.dev`, so they never have to change.
 
 ## Update
-```bash
-cd Hello-World && git pull && docker compose up -d --build
-```
+Push to `main`. Other branches get their own preview URL.
 
 ## Roll back
-```bash
-git log --oneline            # pick a good commit
-git checkout <sha> && docker compose up -d --build
-git checkout main            # when ready to move forward again
-```
-
-## Operate
-| Task | Command |
-|------|---------|
-| Status | `docker compose ps` |
-| Logs | `docker compose logs -f web` / `docker compose logs -f cloudflared` |
-| Restart | `docker compose restart` |
-| Free disk from old images | `docker image prune -f` |
+In the Pages project, open **Deployments**, pick a good one and choose **Rollback**. Then revert the bad commit, or the next push will deploy it again.
 
 ## Test locally
-Uncomment `ports: ["3000:3000"]` under `web` in `docker-compose.yml`, run `docker compose up --build web`, and open http://localhost:3000.
+```bash
+npm run build
+npx wrangler pages dev out    # serves out/ the way Cloudflare Pages does
+```
 
 ## Troubleshooting
 | Symptom | Cause / fix |
 |---------|-------------|
-| Domain shows Cloudflare error 1033 | `cloudflared` isn't running, or the token is wrong. Check `docker compose logs cloudflared` |
-| Error 502 | The hostname's service URL isn't `http://web:3000`, or `web` crashed. Check `docker compose logs web` |
-| Docker build fails at `COPY /app/public` | The `public/` folder is missing; keep `public/apps/.gitkeep` |
-| Sitemap shows `example.com` | `siteUrl` in `content/profile.ts` hasn't been set |
-
-## Notes
-- `cloudflared:latest` isn't pinned to a version. Pin a tag in `docker-compose.yml` if you want rebuilds to be reproducible.
-- `.env` holds the tunnel token. It's git-ignored, so never commit it.
+| Build fails with `Cannot find module '@/content/apps/…'` | An app is missing one of its three legal pages. See [adding-an-app.md](adding-an-app.md) |
+| Build fails with `force-static … not configured` | A new metadata route needs `export const dynamic = "force-static"`, like `app/sitemap.ts` |
+| Error 522 on the domain | The domain wasn't added under **Custom domains** in the Pages project |
+| Sitemap shows the wrong domain | `siteUrl` in `content/profile.ts` hasn't been updated |
