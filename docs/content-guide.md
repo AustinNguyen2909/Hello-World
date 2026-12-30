@@ -43,4 +43,4 @@ Put them in `public/apps/<slug>/` and refer to them as `/apps/<slug>/file.webp`.
 - Icon: square WebP, 256×256 (shown at up to 88×88).
 - Screenshots: portrait WebP phone images; they're shown at 240×520. Export them about 720px wide: images are served as they are, not resized.
 
-The site's own logo is `app/icon.svg`. `app/favicon.ico`, `app/apple-icon.png`, `app/opengraph-image.png` (link previews) and `public/logo.png` (search engines, social avatars) are exports of it: replace them all if the logo changes.
+The site's own logo is `app/icon.svg`. `app/favicon.ico`, `app/apple-icon.png`, `app/opengraph-image.png` (link previews), `public/logo.png` (1024px: search engines, social avatars) and `public/logo-512.png` (512px, spare) are exports of it: replace them all if the logo changes.

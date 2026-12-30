@@ -25,16 +25,17 @@ export const apps: App[] = [
     icon: "/apps/colly/icon.webp",
     screenshots: [
       { src: "/apps/colly/1.webp", alt: "Colly home screen with a baby’s week 28 developmental phase and safety and play tips" },
-      { src: "/apps/colly/2.webp", alt: "Colly calendar marking diary entries, milestones and growth records in a month" },
+      { src: "/apps/colly/2.webp", alt: "Colly calendar marking diary entries, milestones and vaccines in a month" },
       { src: "/apps/colly/3.webp", alt: "Colly growth chart of a baby’s weight over six months, with measurements below" },
     ],
     features: [
       { title: "Diary and milestones", text: "Write notes, add photos and record voice notes, then find them again on a monthly calendar." },
       { title: "Vaccine schedule", text: "Follow your country’s vaccine schedule and turn on optional reminders." },
-      { title: "Growth and first foods", text: "Log weight, length and head size in metric or imperial units, see them on a chart, and keep track of first foods." },
+      { title: "Health, growth and first foods", text: "Note temperatures, medicines and doctor visits, chart weight, length and head size, and keep track of first foods. Show the doctor a clear summary." },
       { title: "PDF memory book", text: "Turn your entries into a PDF memory book you can keep or share." },
-      { title: "Private by design", text: "No account, ads, analytics or tracking. Your diary is stored only on your phone, with an optional app lock." },
+      { title: "Private by design", text: "No account, ads or tracking. Your diary is stored only on your phone, with an optional app lock. Crash and usage reports are off unless you turn them on." },
       { title: "Backup and restore", text: "Export everything to one file and restore it on a new phone, including between iPhone and Android." },
+      { title: "Your look, your language", text: "Choose dark or light mode in orange, pink or green, and use Colly in six languages." },
     ],
   },
   {
